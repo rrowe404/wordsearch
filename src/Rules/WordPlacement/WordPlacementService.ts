@@ -9,6 +9,7 @@ import { WordPositionServiceFactory } from '../WordPosition/WordPositionServiceF
 import { WordSearchState } from '../WordSearchState/WordSearchState';
 import { WordSearchStateFactory } from '../WordSearchState/WordSearchStateFactory';
 import { WordStartParameters } from '../WordStartParameters/WordStartParameters';
+import { Position } from '../Position/Position';
 
 export class WordPlacementService {
   private profanityFilterService = new ProfanityFilterService();
@@ -43,8 +44,8 @@ export class WordPlacementService {
     const startParams = this.getStartParameters(currentState, word);
 
     if (startParams && startParams.startPosition) {
-      this.placeLetters(currentState, word, startParams);
-      currentState.acceptWord(logWord);
+      const positions = this.placeLetters(currentState, word, startParams);
+      currentState.acceptWord(logWord, positions);
     }
 
     return currentState;
@@ -139,6 +140,7 @@ export class WordPlacementService {
   ) {
     const letters = word.split('');
     const length = letters.length;
+    const positions: Position[] = [];
 
     // place the letters into position
     for (let i = 0; i < length; i++) {
@@ -146,11 +148,14 @@ export class WordPlacementService {
         startParams.startPosition,
         i
       );
+      positions.push(nextPosition);
       currentState.setValueAt(
         nextPosition.row,
         nextPosition.column,
         letters[i]
       );
     }
+
+    return positions;
   }
 }

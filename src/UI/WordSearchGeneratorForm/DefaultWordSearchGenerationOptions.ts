@@ -21,4 +21,5 @@ export const DefaultWordSearchGenerationOptions: WordSearchGenerationOptions = {
 
 export const DefaultImageWordSearchGenerationOptions = {
   fontSize: 10,
+  generateKey: false,
 };

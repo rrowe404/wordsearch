@@ -7,4 +7,5 @@ export interface WordSearchGeneratorFormState
   extends WordSearchGenerationOptionsBase {
   outputOption: WordSearchOutputOptionValue;
   fontSize: number;
+  generateKey: boolean;
 }

@@ -28,6 +28,7 @@ describe('WordSearchOutput', () => {
         ...options,
         outputOption: WordSearchOutputOption.Image,
         fontSize: 10,
+        generateKey: false,
       };
     }
 

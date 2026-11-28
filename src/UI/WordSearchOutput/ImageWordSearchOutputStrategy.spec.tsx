@@ -1,5 +1,6 @@
 /** @jest-environment jsdom */
 
+import { render } from '@testing-library/react';
 import { TestUtils } from '../../Rules/TestUtils/TestUtils';
 import { WordSearchState } from '../../Rules/WordSearchState/WordSearchState';
 import { WordSearchOutputOption } from '../../Rules/WordSearchGenerationOptions/WordSearchGenerationOptions';
@@ -43,6 +44,7 @@ describe('ImageWordSearchOutputStrategy', () => {
       ...TestUtils.createOptions([['A']]),
       outputOption: WordSearchOutputOption.Image,
       fontSize: 20,
+      generateKey: false,
     };
     const state = new WordSearchState();
     state.setOptions(options);
@@ -53,6 +55,80 @@ describe('ImageWordSearchOutputStrategy', () => {
     expect(context.font).toBe('20px sans-serif');
     expect(canvas.width).toBe(80);
     expect(canvas.height).toBe(60);
+  });
+
+  it('outputs a key image with only cells occupied by placed words', () => {
+    const puzzleCanvas = document.createElement('canvas');
+    const keyCanvas = document.createElement('canvas');
+    const puzzleContextMock = {
+      fillRect: jest.fn(),
+      fillText: jest.fn(),
+      measureText: jest.fn().mockReturnValue({ width: 0 }),
+    };
+    const keyContextMock = {
+      fillRect: jest.fn(),
+      fillText: jest.fn(),
+      measureText: jest.fn().mockReturnValue({ width: 0 }),
+    };
+    jest
+      .spyOn(puzzleCanvas, 'getContext')
+      .mockReturnValue(
+        puzzleContextMock as unknown as CanvasRenderingContext2D
+      );
+    jest
+      .spyOn(keyCanvas, 'getContext')
+      .mockReturnValue(keyContextMock as unknown as CanvasRenderingContext2D);
+    jest
+      .spyOn(puzzleCanvas, 'toDataURL')
+      .mockReturnValue('data:image/png;base64,puzzle');
+    jest
+      .spyOn(keyCanvas, 'toDataURL')
+      .mockReturnValue('data:image/png;base64,key');
+    jest
+      .spyOn(document, 'createElement')
+      .mockReturnValueOnce(puzzleCanvas)
+      .mockReturnValueOnce(keyCanvas);
+
+    const options = {
+      ...TestUtils.createOptions([
+        ['A', 'B'],
+        ['C', 'D'],
+      ]),
+      outputOption: WordSearchOutputOption.Image,
+      fontSize: 10,
+      generateKey: true,
+    };
+    const state = new WordSearchState();
+    state.setOptions(options);
+    state.seedMatrix([
+      ['A', 'B'],
+      ['C', 'D'],
+    ]);
+    state.acceptWord('AB', [
+      { row: 0, column: 0 },
+      { row: 0, column: 1 },
+    ]);
+    state.acceptWord('BD', [
+      { row: 0, column: 1 },
+      { row: 1, column: 1 },
+    ]);
+
+    const output = new ImageWordSearchOutputStrategy().output(state);
+    const { container } = render(output);
+
+    expect(container.querySelectorAll('img')).toHaveLength(2);
+    expect(puzzleContextMock.fillText).toHaveBeenNthCalledWith(
+      4,
+      'C',
+      20,
+      40
+    );
+    expect(puzzleContextMock.fillText).toHaveBeenCalledTimes(5);
+    expect(keyContextMock.fillText).toHaveBeenNthCalledWith(1, '', 30, 5);
+    expect(keyContextMock.fillText).toHaveBeenNthCalledWith(2, 'A', 20, 20);
+    expect(keyContextMock.fillText).toHaveBeenNthCalledWith(3, 'B', 40, 20);
+    expect(keyContextMock.fillText).toHaveBeenNthCalledWith(4, 'D', 40, 40);
+    expect(keyContextMock.fillText).toHaveBeenCalledTimes(4);
   });
 
   it('draws cell boundary lines when the grid option is enabled', () => {

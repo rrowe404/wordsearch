@@ -25,6 +25,7 @@ describe('WordSearchGeneratorFormSchema', () => {
       WordSearchGeneratorFormSchema.validate({
         ...validOptions,
         outputOption: WordSearchOutputOption.Image,
+        generateKey: false,
       })
     ).rejects.toThrow('Required');
 
@@ -33,7 +34,25 @@ describe('WordSearchGeneratorFormSchema', () => {
         ...validOptions,
         outputOption: WordSearchOutputOption.Image,
         fontSize: 41,
+        generateKey: false,
       })
     ).rejects.toThrow();
+  });
+
+  it('requires the key setting only for image output', async () => {
+    await expect(
+      WordSearchGeneratorFormSchema.validate({
+        ...validOptions,
+        outputOption: WordSearchOutputOption.Image,
+        fontSize: 10,
+      })
+    ).rejects.toThrow();
+
+    await expect(
+      WordSearchGeneratorFormSchema.validate({
+        ...validOptions,
+        outputOption: WordSearchOutputOption.Playable,
+      })
+    ).resolves.toBeDefined();
   });
 });

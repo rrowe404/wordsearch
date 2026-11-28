@@ -32,6 +32,7 @@ export type WordSearchGenerationOptions =
   | (WordSearchGenerationOptionsBase & {
       outputOption: typeof WordSearchOutputOption.Image;
       fontSize: number;
+      generateKey: boolean;
     })
   | (WordSearchGenerationOptionsBase & {
       outputOption:
