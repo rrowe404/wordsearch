@@ -45,11 +45,28 @@ export class ImageWordSearchOutputStrategy
     super.output(currentState);
     this.fillBackground();
     const src = this.canvas.toDataURL();
+    const keySrc = options.generateKey ? this.outputKeyImage() : null;
     return (
       <div>
         <img src={src}></img>
+        {keySrc ? <div><img src={keySrc}></img></div> : null}
       </div>
     );
+  }
+
+  private outputKeyImage() {
+    this.canvas = document.createElement('canvas');
+    this.context = this.canvas.getContext('2d');
+    this.canvas.width = (this.currentState.columns + 1) * this.letterGap;
+    this.context.font = `${this.letterGap / 2}px sans-serif`;
+    this.canvas.height = this.getKeyImageHeight();
+    this.context.font = `${this.letterGap / 2}px sans-serif`;
+
+    this.outputTitle();
+    this.drawKeyPuzzle();
+    this.fillBackground();
+
+    return this.canvas.toDataURL();
   }
 
   private fillBackground() {
@@ -92,23 +109,66 @@ export class ImageWordSearchOutputStrategy
   }
 
   protected outputPuzzle() {
-    this.context.textAlign = 'center';
-    this.context.textBaseline = this.currentState.showGrid
-      ? 'middle'
-      : 'alphabetic';
-    const puzzleOffset =
-      (this.canvas.width - (this.currentState.columns + 1) * this.letterGap) /
-      2;
+    this.drawPuzzle();
+  }
+
+  private drawPuzzle() {
+    const puzzleOffset = this.getPuzzleOffset();
+    this.configurePuzzleText();
 
     if (this.currentState.showGrid) {
       this.outputPuzzleGrid(puzzleOffset);
     }
 
     this.currentState.iterate((letter, row, column) => {
-      const x = puzzleOffset + (column + 1) * this.letterGap;
-      const y = (row + 1) * this.letterGap + this.getTitleSpace();
-      this.context.fillText(letter, x, y);
+      this.drawLetter(letter, row, column, puzzleOffset);
     });
+  }
+
+  private drawKeyPuzzle() {
+    const puzzleOffset = this.getPuzzleOffset();
+    const placedCells = new Set(
+      this.currentState
+        .getWordPositions()
+        .map(({ row, column }) => `${row},${column}`)
+    );
+    this.configurePuzzleText();
+
+    if (this.currentState.showGrid) {
+      this.outputPuzzleGrid(puzzleOffset);
+    }
+
+    this.currentState.iterate((letter, row, column) => {
+      if (placedCells.has(`${row},${column}`)) {
+        this.drawLetter(letter, row, column, puzzleOffset);
+      }
+    });
+  }
+
+  private configurePuzzleText() {
+    this.context.textAlign = 'center';
+    this.context.textBaseline = this.currentState.showGrid
+      ? 'middle'
+      : 'alphabetic';
+  }
+
+  private getPuzzleOffset() {
+    return (
+      (this.canvas.width -
+        (this.currentState.columns + 1) * this.letterGap) /
+      2
+    );
+  }
+
+  private drawLetter(
+    letter: string,
+    row: number,
+    column: number,
+    puzzleOffset: number
+  ) {
+    const x = puzzleOffset + (column + 1) * this.letterGap;
+    const y = (row + 1) * this.letterGap + this.getTitleSpace();
+    this.context.fillText(letter, x, y);
   }
 
   private outputPuzzleGrid(puzzleOffset: number) {
@@ -176,6 +236,14 @@ export class ImageWordSearchOutputStrategy
 
   private getPuzzleHeight() {
     return this.currentState.rows * this.letterGap;
+  }
+
+  private getKeyImageHeight() {
+    return (
+      this.getTitleSpace() +
+      this.getPuzzleHeight() +
+      (this.currentState.showGrid ? this.letterGap : this.letterGap / 2)
+    );
   }
 
   private getTitleSpace() {

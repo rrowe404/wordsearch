@@ -32,6 +32,11 @@ const WordSearchGeneratorFormSchema = yup.object({
     then: (schema) => schema.required('Required').min(8).max(40),
     otherwise: (schema) => schema.notRequired(),
   }),
+  generateKey: yup.boolean().when('outputOption', {
+    is: ImageWordSearchOutputStrategy.getValue(),
+    then: (schema) => schema.required(),
+    otherwise: (schema) => schema.notRequired(),
+  }),
 });
 
 export { WordSearchGeneratorFormSchema };

@@ -23,6 +23,7 @@ export class WordSearchStateFactory {
     result.setOptions(state.options);
     result.seedMatrix(state.matrix);
     result.acceptedWordOverride(state.wordList);
+    result.acceptWordPositions(state.getWordPositions());
 
     return result;
   }

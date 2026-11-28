@@ -139,10 +139,18 @@ const WordSearchGeneratorForm: React.FC = () => {
                 <MethodDropdown {...props} />
                 {props.values.outputOption ===
                 ImageWordSearchOutputStrategy.getValue() ? (
-                  <ImageFontSizeInput
-                    handleChange={props.handleChange}
-                    value={props.values.fontSize}
-                  />
+                  <>
+                    <ImageFontSizeInput
+                      handleChange={props.handleChange}
+                      value={props.values.fontSize}
+                    />
+                    <CheckboxComponent
+                      label='Generate key'
+                      updated={props.handleChange}
+                      name='generateKey'
+                      value={props.values.generateKey}
+                    />
+                  </>
                 ) : null}
               </CardComponent>
 

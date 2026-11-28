@@ -4,6 +4,7 @@ import { WordDirection } from '../WordDirection/WordDirection';
 import { WordOrientation } from '../WordOrientation/WordOrientation';
 import { ObjectUtils } from '../ObjectUtils/ObjectUtils';
 import { InputSanitizer } from '../InputSanitizer/InputSanitizer';
+import { Position } from '../Position/Position';
 
 export class WordSearchState {
   // tslint:disable-next-line
@@ -11,6 +12,7 @@ export class WordSearchState {
   // tslint:disable-next-line
   private _options: WordSearchGenerationOptions;
   private acceptedWords: string[] = [];
+  private placedWordPositions: Position[] = [];
 
   public get columns() {
     return this._options.width;
@@ -126,6 +128,14 @@ export class WordSearchState {
     this.acceptedWords = list;
   }
 
+  public getWordPositions(): Position[] {
+    return ObjectUtils.copy(this.placedWordPositions);
+  }
+
+  public acceptWordPositions(positions: Position[]) {
+    this.placedWordPositions.push(...positions);
+  }
+
   public getValueAt(row: number, column: number) {
     return this._matrix[row][column];
   }
@@ -142,8 +152,9 @@ export class WordSearchState {
     this._options = options;
   }
 
-  public acceptWord(word: string) {
+  public acceptWord(word: string, positions: Position[] = []) {
     this.acceptedWords.push(word);
+    this.placedWordPositions.push(...positions);
   }
 
   /* Allows a function to run once for each position in the matrix */

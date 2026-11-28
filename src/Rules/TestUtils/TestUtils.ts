@@ -23,6 +23,7 @@ export class TestUtils {
       zealousOverlaps: false,
       outputOption: WordSearchOutputOption.Image,
       fontSize: 10,
+      generateKey: false,
     };
   }
 
