@@ -6,9 +6,7 @@ import { InputSanitizer } from '../InputSanitizer/InputSanitizer';
 import { Position } from '../Position/Position';
 
 export class WordSearchState {
-  // tslint:disable-next-line
   private _matrix: string[][];
-  // tslint:disable-next-line
   private _options: WordSearchGenerationOptions;
   private acceptedWords: string[] = [];
   private placedWordPositions: Position[] = [];
@@ -105,7 +103,7 @@ export class WordSearchState {
   }
 
   /**
-   * Applies options and returns a copy of the current word list
+   * Returns a copy of the word list with optional alphabetization
    */
   public get wordList(): string[] {
     let result: string[] = [];

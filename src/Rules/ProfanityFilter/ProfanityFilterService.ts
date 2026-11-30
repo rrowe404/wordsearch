@@ -15,8 +15,7 @@ export class ProfanityFilterService {
     new BottomLeftToTopRightDiagonalWordSearchStateSlicer(),
   ];
 
-  // Word list borrowed from http://www.bannedwordlist.com/lists/swearWords.txt and modified a bit to catch more racial slurs
-  // and remove some that don't make sense to filter in this context
+  // Word list borrowed from http://www.bannedwordlist.com/lists/swearWords.txt and modified
   private profanity: string[] = [
     'anal',
     'anus',
@@ -100,7 +99,7 @@ export class ProfanityFilterService {
     'wtf',
   ];
 
-  // if you actually use this in practice you need to set up the service to be a singleton, todo
+  // For testing only, usage in production requires refactor as multiple instances of this class are used
   public setProfanityList(list: string[]) {
     this.profanity = list;
   }

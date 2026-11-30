@@ -9,7 +9,7 @@ export class LetterPlaceholderFillService {
   private randomNumberGeneratorService = new RandomNumberGeneratorService();
   private wordSearchStateFactory = new WordSearchStateFactory();
 
-  // public for testability, need DI -- TODO
+  // This is public so that it can be accessed by Jest
   public profanityFilterService = new ProfanityFilterService();
 
   private alphabet = [
@@ -81,7 +81,6 @@ export class LetterPlaceholderFillService {
     return state;
   }
 
-  // public for testability, should maybe be separate -- TODO
   public getFillLetter() {
     return this.randomNumberGeneratorService.getRandomValueFrom(this.alphabet);
   }
