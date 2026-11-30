@@ -13,39 +13,30 @@ export class DiagonalWordSearchStateSlicer {
    * what, you thought I wanted to think about this?? :D :D :D
    */
   public createSlice(
-    currentState: WordSearchState,
-    lettersWithPositions: LetterWithPosition[]
+    currentState: WordSearchState
   ): LetterWithPosition[][] {
-    const slice: LetterWithPosition[][] = [];
+    const diagonalCount = currentState.rows + currentState.columns - 1;
+    const diagonals: LetterWithPosition[][] = [];
 
-    const yLength = currentState.rows;
-    const xLength = currentState.columns;
-    const maxLength = Math.max(yLength, xLength);
+    for (let i = 0; i < diagonalCount; i++) {
+      diagonals.push([]);
+    }
 
-    let temp: LetterWithPosition[];
+    for (let row = currentState.rows - 1; row >= 0; row--) {
+      for (let column = 0; column < currentState.columns; column++) {
+        const diagonalIndex = this.bottomsUp
+          ? column + currentState.rows - row - 1
+          : row + column;
 
-    for (let i = 0; i <= 2 * maxLength; ++i) {
-      temp = [];
-
-      for (let y = yLength - 1; y >= 0; --y) {
-        // this is the only difference...
-        const x = i - (this.bottomsUp ? yLength - y : y);
-
-        if (x >= 0 && x < xLength) {
-          temp.push(
-            lettersWithPositions.filter(
-              (lwp) => lwp.row === y && lwp.column === x
-            )[0]
-          );
-        }
-      }
-
-      if (temp.length) {
-        slice.push(temp);
+        diagonals[diagonalIndex].push({
+          letter: currentState.getValueAt(row, column),
+          row,
+          column,
+        });
       }
     }
 
-    return slice;
+    return diagonals.filter((diagonal) => diagonal.length > 0);
   }
 
   public setBottomsUp() {

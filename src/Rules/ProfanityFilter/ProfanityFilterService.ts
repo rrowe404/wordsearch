@@ -113,10 +113,8 @@ export class ProfanityFilterService {
     currentState: WordSearchState,
     userPlacedLetters: LetterWithPosition[]
   ) {
-    const arr = currentState.getLettersWithPositions();
-
     const slices = this.slicers.map((slicer) =>
-      slicer.createSlice(currentState, arr)
+      slicer.createSlice(currentState)
     );
 
     let didAnything = false;

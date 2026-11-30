@@ -6,14 +6,21 @@ import { LetterWithPosition } from '../LetterWithPosition/LetterWithPosition';
  * also pretty simple, get an array for each column as-is
  */
 export class VerticalWordSearchStateSlicer implements WordSearchStateSlicer {
-  createSlice(
-    currentState: WordSearchState,
-    lettersWithPositions: LetterWithPosition[]
-  ): LetterWithPosition[][] {
+  createSlice(currentState: WordSearchState): LetterWithPosition[][] {
     const slice: LetterWithPosition[][] = [];
 
     for (let i = 0; i < currentState.columns; i++) {
-      slice.push(lettersWithPositions.filter((lwp) => lwp.column === i));
+      const column: LetterWithPosition[] = [];
+
+      for (let j = 0; j < currentState.rows; j++) {
+        column.push({
+          letter: currentState.getValueAt(j, i),
+          row: j,
+          column: i,
+        });
+      }
+
+      slice.push(column);
     }
 
     return slice;

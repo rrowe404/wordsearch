@@ -1,6 +1,5 @@
 import { WordSearchStateSlicer } from './WordSearchStateSlicer';
 import { WordSearchState } from '../WordSearchState/WordSearchState';
-import { LetterWithPosition } from '../LetterWithPosition/LetterWithPosition';
 import { DiagonalWordSearchStateSlicer } from './DiagonalWordSearchStateSlicer';
 
 /**
@@ -16,7 +15,7 @@ import { DiagonalWordSearchStateSlicer } from './DiagonalWordSearchStateSlicer';
  * [c]
  */
 export class BottomLeftToTopRightDiagonalWordSearchStateSlicer implements WordSearchStateSlicer {
-    createSlice(currentState: WordSearchState, lettersWithPositions: LetterWithPosition[]): LetterWithPosition[][] {
-        return new DiagonalWordSearchStateSlicer().setBottomsUp().createSlice(currentState, lettersWithPositions);
+    createSlice(currentState: WordSearchState) {
+        return new DiagonalWordSearchStateSlicer().setBottomsUp().createSlice(currentState);
     }
 }
