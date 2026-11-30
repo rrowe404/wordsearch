@@ -9,8 +9,7 @@ export class WordSearchStateSlicerTestHelpers {
     state.setOptions(TestUtils.createOptions(matrix));
     state.seedMatrix(matrix);
 
-    const lettersWithPositions = state.getLettersWithPositions();
-    const slice = slicer.createSlice(state, lettersWithPositions);
+    const slice = slicer.createSlice(state);
 
     return slice;
   }

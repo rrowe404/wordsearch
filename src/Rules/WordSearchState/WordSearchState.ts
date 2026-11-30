@@ -1,5 +1,4 @@
 import { WordSearchGenerationOptions } from '../WordSearchGenerationOptions/WordSearchGenerationOptions';
-import { LetterWithPosition } from '../LetterWithPosition/LetterWithPosition';
 import { WordDirection } from '../WordDirection/WordDirection';
 import { WordOrientation } from '../WordOrientation/WordOrientation';
 import { ObjectUtils } from '../ObjectUtils/ObjectUtils';
@@ -164,16 +163,5 @@ export class WordSearchState {
         fn(value, i, j);
       });
     });
-  }
-
-  /** create an array with all the letters and positions from the actual matrix */
-  public getLettersWithPositions(): Array<LetterWithPosition> {
-    const result: LetterWithPosition[] = [];
-
-    this.iterate((letter, row, column) => {
-      result.push({ letter, row, column });
-    });
-
-    return result;
   }
 }
