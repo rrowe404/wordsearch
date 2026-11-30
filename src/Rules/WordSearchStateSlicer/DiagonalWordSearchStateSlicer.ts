@@ -9,8 +9,7 @@ export class DiagonalWordSearchStateSlicer {
   private bottomsUp = false;
 
   /**
-   * totally stolen from https://stackoverflow.com/questions/35917734/how-do-i-traverse-an-array-diagonally-in-javascript
-   * what, you thought I wanted to think about this?? :D :D :D
+   * modified from https://stackoverflow.com/questions/35917734/how-do-i-traverse-an-array-diagonally-in-javascript
    */
   public createSlice(
     currentState: WordSearchState

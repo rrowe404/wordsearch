@@ -3,13 +3,12 @@ import { WordSearchState } from '../WordSearchState/WordSearchState';
 import { DiagonalWordSearchStateSlicer } from './DiagonalWordSearchStateSlicer';
 
 /**
- * the most complex.
  * [q, m, c]
  * [j, n, b]
  * [p, i, g]
  * should become
- * [q] *
- * [j, m], *
+ * [q],
+ * [j, m],
  * [p, n, c],
  * [i, b],
  * [g]

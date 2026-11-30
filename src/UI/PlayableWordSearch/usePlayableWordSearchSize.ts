@@ -1,7 +1,6 @@
 import * as React from 'react';
 import { SizeTrackerResize } from '../SizeTracker/SizeTrackerResize';
 
-// these are kinda magical, just numbers that feel good
 export const MIN_LETTER_SIZE = 10;
 export const MAX_LETTER_SIZE = 50;
 
@@ -26,7 +25,7 @@ const usePlayableWordSearchSize = ({
 
   const onResize = React.useCallback(
     (resize: SizeTrackerResize) => {
-      // gotta fit, so take the smaller of the two
+      // we need to make it fit, so take the smaller of the two
       let basis = Math.floor(Math.min(resize.width, resize.height));
 
       // if the height is what is restricting us, we need to account for title/wordlist height too
@@ -45,7 +44,7 @@ const usePlayableWordSearchSize = ({
       newLetterSize = Math.max(newLetterSize, MIN_LETTER_SIZE);
 
       // in this case, the table doesn't need the whole space to render
-      // so we need to recalculate the basis to make the width is correct
+      // so we need to recalculate the basis to make sure the width is correct
       if (newLetterSize === MAX_LETTER_SIZE) {
         basis = newLetterSize * columns;
       }
