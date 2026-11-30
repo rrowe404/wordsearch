@@ -4,9 +4,8 @@
   "scripts": {
     "start": "npx webpack serve --config webpack.dev.js",
     "build": "npx webpack --config webpack.prod.js",
-    "test": "npx jest",
+    "test": "npx jest --runInBand",
     "lint": "eslint -c .eslintrc.js --ext .ts,.tsx .",
-    "deploy": "ng deploy --base-href=/wordsearch/",
     "prepare": "husky install"
   },
   "private": true,
