@@ -2,9 +2,9 @@ import React from 'react';
 import { WordSearchGenerationOptions } from 'src/Rules/WordSearchGenerationOptions/WordSearchGenerationOptions';
 
 interface WordSearchOutputContextInterface {
-  wordSearchGenerationOptions: WordSearchGenerationOptions;
+  wordSearchGenerationOptions: WordSearchGenerationOptions | null;
   setWordSearchGenerationOptions: (
-    options: WordSearchGenerationOptions
+    options: WordSearchGenerationOptions | null
   ) => void;
 }
 

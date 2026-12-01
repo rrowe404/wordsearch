@@ -6,10 +6,17 @@ const ButtonComponent: React.FC<ButtonProps> = ({
   buttonType,
   color = 'primary',
   disabled,
+  onClick,
   text,
 }) => {
   return (
-    <button tabIndex={0} type={buttonType} className={color} disabled={disabled}>
+    <button
+      tabIndex={0}
+      type={buttonType}
+      className={color}
+      disabled={disabled}
+      onClick={onClick}
+    >
       {text}
     </button>
   );

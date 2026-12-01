@@ -18,13 +18,21 @@ interface Props {
   wordSearchState: WordSearchState;
 }
 
-const PlayableWordSearch: React.FC<Props> = ({ wordSearchState }) => {
-  const titleRef = React.useRef<HTMLDivElement>(null);
-  const wordListRef = React.useRef<HTMLDivElement>(null);
+interface ContentProps extends Props {
+  letterSize: number;
+  tableWidth: number;
+  titleRef: React.RefObject<HTMLDivElement | null>;
+  wordListRef: React.RefObject<HTMLDivElement | null>;
+}
+
+const PlayableWordSearchContent: React.FC<ContentProps> = ({
+  letterSize,
+  tableWidth,
+  titleRef,
+  wordListRef,
+  wordSearchState,
+}) => {
   const size = getSize(wordSearchState);
-  const { columns } = wordSearchState;
-  const { letterSize, tableWidth, onResize } =
-    usePlayableWordSearchSize({ columns, titleRef, wordListRef });
   const {
     winner,
     letterTracker,
@@ -39,38 +47,59 @@ const PlayableWordSearch: React.FC<Props> = ({ wordSearchState }) => {
   );
 
   return (
+    <PlayableWordSearchContextProvider
+      letterSize={letterSize}
+      letterTracker={letterTracker}
+      startLetterTracker={startLetterTracker}
+      tableWidth={tableWidth}
+      wordSearchState={wordSearchState}
+      wordTracker={wordTracker}
+    >
+      <div className={`playable${wordSearchState.showGrid ? ' showGrid' : ''}`}>
+        <Title ref={titleRef} />
+        <GameWrapper
+          onPointerCancel={(event) => wordSelection.cancelDrag(event.pointerId)}
+          onPointerLeave={wordSelection.onGamePointerLeave}
+          onPointerMove={wordSelection.onGamePointerMove}
+        >
+          <WordSearchGrid
+            wordSelection={wordSelection}
+            rows={size.rows}
+            columns={size.columns}
+          />
+        </GameWrapper>
+
+        <WordListContainer ref={wordListRef}>
+          <WordList />
+        </WordListContainer>
+        {winner && <WinIndicator className='win' />}
+      </div>
+    </PlayableWordSearchContextProvider>
+  );
+};
+
+const PlayableWordSearch: React.FC<Props> = ({ wordSearchState }) => {
+  const titleRef = React.useRef<HTMLDivElement>(null);
+  const wordListRef = React.useRef<HTMLDivElement>(null);
+  const { letterSize, tableWidth, onResize } = usePlayableWordSearchSize({
+    columns: wordSearchState.columns,
+    titleRef,
+    wordListRef,
+  });
+
+  return (
     <SizeTrackerComponent
       className='full-height full-width'
       onResize={(resize) => onResize(resize)}
     >
-      <PlayableWordSearchContextProvider
+      <PlayableWordSearchContent
+        key={JSON.stringify(wordSearchState)}
         letterSize={letterSize}
-        letterTracker={letterTracker}
-        startLetterTracker={startLetterTracker}
         tableWidth={tableWidth}
+        titleRef={titleRef}
+        wordListRef={wordListRef}
         wordSearchState={wordSearchState}
-        wordTracker={wordTracker}
-      >
-        <div className={`playable${wordSearchState.showGrid ? ' showGrid' : ''}`}>
-          <Title ref={titleRef} />
-          <GameWrapper
-            onPointerCancel={(event) => wordSelection.cancelDrag(event.pointerId)}
-            onPointerLeave={wordSelection.onGamePointerLeave}
-            onPointerMove={wordSelection.onGamePointerMove}
-          >
-            <WordSearchGrid
-              wordSelection={wordSelection}
-              rows={size.rows}
-              columns={size.columns}
-            />
-          </GameWrapper>
-
-          <WordListContainer ref={wordListRef}>
-            <WordList />
-          </WordListContainer>
-          {winner && <WinIndicator className='win' />}
-        </div>
-      </PlayableWordSearchContextProvider>
+      />
     </SizeTrackerComponent>
   );
 };

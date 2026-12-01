@@ -22,7 +22,6 @@ export class PlayableWordSearchOutputStrategy
   output(currentState: WordSearchState) {
     return (
       <PlayableWordSearchComponent
-        key={JSON.stringify(currentState)}
         wordSearchState={currentState}
       />
     );
