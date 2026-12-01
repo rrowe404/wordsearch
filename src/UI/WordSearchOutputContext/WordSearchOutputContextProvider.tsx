@@ -6,7 +6,7 @@ const WordSearchOutputContextProvider: React.FC<React.PropsWithChildren> = ({
   children,
 }) => {
   const [wordSearchGenerationOptions, setWordSearchGenerationOptions] =
-    useState<WordSearchGenerationOptions>(null);
+    useState<WordSearchGenerationOptions | null>(null);
 
   return (
     <WordSearchOutputContext.Provider

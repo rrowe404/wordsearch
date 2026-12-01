@@ -29,7 +29,7 @@ const WordSearchGeneratorForm: React.FC = () => {
   );
 
   const generate = (values: WordSearchGeneratorFormState) => {
-      setWordSearchGenerationOptions(values);
+    setWordSearchGenerationOptions({ ...values });
   };
 
   const wordListPopoverText = `
