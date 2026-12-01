@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { SizeTrackerResize } from './SizeTrackerResize';
 
 interface SizeTrackerProps extends React.PropsWithChildren {
@@ -16,7 +16,7 @@ export const SizeTrackerComponent = (props: SizeTrackerProps) => {
     props.onResize({ height: h, width: w });
   };
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     handleResize();
     window.addEventListener('resize', handleResize);
 

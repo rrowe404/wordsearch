@@ -19,11 +19,21 @@ describe('SizeTrackerComponent', () => {
       .spyOn(HTMLElement.prototype, 'clientHeight', 'get')
       .mockReturnValue(200);
     const onResize = jest.fn();
+    let callsDuringLayoutEffect = 0;
 
-    render(
-      <SizeTrackerComponent className="tracker" onResize={onResize} />
-    );
+    const LayoutProbe: React.FC = () => {
+      React.useLayoutEffect(() => {
+        callsDuringLayoutEffect = onResize.mock.calls.length;
+      }, []);
 
+      return (
+        <SizeTrackerComponent className="tracker" onResize={onResize} />
+      );
+    };
+
+    render(<LayoutProbe />);
+
+    expect(callsDuringLayoutEffect).toBe(1);
     expect(onResize).toHaveBeenNthCalledWith(1, { height: 200, width: 100 });
     const callsBeforeResize = onResize.mock.calls.length;
     clientWidth.mockReturnValue(150);
