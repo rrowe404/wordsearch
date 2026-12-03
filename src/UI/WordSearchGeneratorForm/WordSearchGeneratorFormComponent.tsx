@@ -89,7 +89,7 @@ const WordSearchGeneratorForm: React.FC = () => {
                   <CheckboxComponent
                     label='Alphabetize Word List'
                     updated={props.handleChange}
-                    name='alphabetize'
+                    name='alphabetizeWordList'
                     value={props.values.alphabetizeWordList}
                   />
                 ) : null}

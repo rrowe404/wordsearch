@@ -23,6 +23,41 @@ jest.mock('../WordSearchOutput/ImageWordSearchOutputStrategy', () => ({
 }));
 
 describe('WordSearchGeneratorForm', () => {
+  it('passes the alphabetize word list option when enabled', async () => {
+    const setOptions = jest.fn();
+    const { container } = render(
+      <WordSearchOutputContext.Provider
+        value={{
+          wordSearchGenerationOptions: null,
+          setWordSearchGenerationOptions: setOptions,
+        }}
+      >
+        <WordSearchGeneratorForm />
+      </WordSearchOutputContext.Provider>
+    );
+    const wordList = container.querySelector<HTMLTextAreaElement>(
+      'textarea[name="wordList"]'
+    );
+
+    fireEvent.click(
+      screen.getByRole('checkbox', { name: 'Alphabetize Word List' })
+    );
+    fireEvent.change(wordList, { target: { value: 'CAT' } });
+    fireEvent.blur(wordList);
+    const generateButton = screen.getByRole('button', { name: 'Generate' });
+    await waitFor(() =>
+      expect(generateButton).toHaveProperty('disabled', false)
+    );
+
+    fireEvent.click(generateButton);
+
+    await waitFor(() =>
+      expect(setOptions).toHaveBeenCalledWith(
+        expect.objectContaining({ alphabetizeWordList: true })
+      )
+    );
+  });
+
   it('generates again when submitted with unchanged options', async () => {
     const onGenerate = jest.fn();
 
