@@ -109,7 +109,9 @@ export class WordSearchState {
     let result: string[] = [];
 
     if (this.alphabetizeWordList) {
-      result = this.acceptedWords.sort();
+      result = [...this.acceptedWords].sort((a, b) =>
+        a.localeCompare(b, undefined, { sensitivity: 'base' })
+      );
     } else {
       result = this.acceptedWords;
     }
