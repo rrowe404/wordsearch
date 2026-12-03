@@ -1,14 +1,5 @@
 @import (reference) '../Styles/Variables.less';
 
-html, body {
-  height: 100dvh;
-  overflow: hidden;
-
-  @media (max-width: @mediumScreen) {
-    overflow: visible;
-  }
-}
-
 body {
   background-color: var(--body-bg-color);
   color: var(--primary-text-color);
@@ -22,7 +13,6 @@ body {
   #react_container {
     display: flex;
     flex-flow: row wrap;
-    height: 100%;
   }
 
   a,
